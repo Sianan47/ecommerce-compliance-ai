@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>AI Compliance Analyzer</title>
+
+```
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f8;
+    }
+
+    .container {
+        width: 60%;
+        margin: 40px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    textarea {
+        width: 100%;
+        height: 150px;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    select, button {
+        margin-top: 10px;
+        padding: 10px;
+    }
+
+    button {
+        background: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        background: gray;
+        cursor: not-allowed;
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        background: #f9f9f9;
+        border-radius: 5px;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .stat-box {
+        background: #eef3ff;
+        padding: 10px;
+        width: 30%;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .loader {
+        display: none;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    .spinner {
+        border: 4px solid #ccc;
+        border-top: 4px solid #007BFF;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        animation: spin 1s linear infinite;
+        margin: auto;
+    }
+
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>AI Compliance Analyzer</h1>
+
+```
+<!-- ✅ FIXED FORM -->
+<form action="/" method="POST" onsubmit="showLoader()">
+
+    <textarea name="text" placeholder="Enter compliance text..." required></textarea>
+
+    <br>
+
+    <label>Select Summary Length:</label>
+    <select name="length">
+        <option value="2">Short</option>
+        <option value="4">Medium</option>
+        <option value="6">Long</option>
+    </select>
+
+    <br>
+
+    <button id="btn" type="submit">Analyze</button>
+
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+</form>
+
+{% if result %}
+<div class="result">
+
+    <h3>Summary</h3>
+    <p>{{ result.summary | safe }}</p>
+
+    <h3>Compliance Score</h3>
+    <p><strong>{{ result.score }}/100</strong></p>
+
+    <h3>Stats</h3>
+    <div class="stats">
+        <div class="stat-box">
+            Original<br><b>{{ result.original_words }}</b>
+        </div>
+        <div class="stat-box">
+            Summary<br><b>{{ result.summary_words }}</b>
+        </div>
+        <div class="stat-box">
+            Compression<br><b>{{ result.compression }}%</b>
+        </div>
+    </div>
+
+    <h3>Keywords</h3>
+    <ul>
+    {% for k in result.keywords %}
+        <li>{{ k }}</li>
+    {% endfor %}
+    </ul>
+
+</div>
+{% endif %}
+```
+
+</div>
+
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "block";
+    document.getElementById("btn").disabled = true;
+    document.getElementById("btn").innerText = "Processing...";
+}
+</script>
+
+</body>
+</html>

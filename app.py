@@ -15,7 +15,7 @@ def home():
         print("POST REQUEST RECEIVED")   # 👈 must print on button click
 
         text = request.form["text"]
-        length = int(request.form["length"])
+        length = 3
 
         result = summarize_text(text, length)
 

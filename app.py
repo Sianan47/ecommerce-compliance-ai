@@ -3,25 +3,23 @@ from summarizer import summarize_text
 
 app = Flask(__name__)
 
-print("APP STARTED")
-
 @app.route("/", methods=["GET", "POST"])
 def home():
-    print("HOME ROUTE HIT")   # 👈 always prints on page load
-
     result = None
 
     if request.method == "POST":
-        print("POST REQUEST RECEIVED")   # 👈 must print on button click
+        text = request.form.get("text")
 
-        text = request.form["text"]
-        length = 3
+        # File upload support
+        if "file" in request.files and request.files["file"].filename != "":
+            file = request.files["file"]
+            text = file.read().decode("utf-8")
 
-        result = summarize_text(text, length)
-
-        print("DEBUG OUTPUT:", result)
+        if text:
+            result = summarize_text(text, 2)
 
     return render_template("index.html", result=result)
 
+
 if __name__ == "__main__":
-    app.run(debug=True, use_reloader=False)
+    app.run(debug=True)

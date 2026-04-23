@@ -27,7 +27,7 @@ def extract_compliance_sentences(text):
 
     return " ".join(filtered)
 
-def summarize_text(text, sentences_count=2):
+def summarize_text(text, sentences_count=3):
 
     # Step 1: Filter compliance content
     filtered_text = extract_compliance_sentences(text)
@@ -40,6 +40,14 @@ def summarize_text(text, sentences_count=2):
     summarizer = LsaSummarizer()
 
     total_sentences = len(list(parser.document.sentences))
+
+    # 🔹 ADDED: dynamic summary size (25%)
+    sentences_count = int(total_sentences * 0.25)
+
+    # 🔹 ADDED: limits
+    sentences_count = max(15, sentences_count)
+    sentences_count = min(80, sentences_count)
+
     sent_count = min(sentences_count, max(1, total_sentences - 1))
 
     summary = summarizer(parser.document, sent_count)

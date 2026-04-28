@@ -16,7 +16,7 @@ def home():
             text = file.read().decode("utf-8")
 
         if text:
-            result = summarize_text(text, 2)
+            result = summarize_text(text)
 
     return render_template("index.html", result=result)
 
